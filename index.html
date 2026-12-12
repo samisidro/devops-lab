@@ -1,41 +1,465 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <title>DevOps Pipeline Lab</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hearts2Hearts (H2H) | S2U Fan Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Outfit"', 'sans-serif'],
+          },
+          colors: {
+            h2h: {
+              pink: '#ec4899',
+              lavender: '#a855f7',
+              soft: '#fdf2f8',
+            }
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #f0f8ff;
-      color: #1e293b;
-      text-align: center;
-      padding-top: 80px;
+    @keyframes barBounce {
+      0%, 100% { height: 22%; }
+      50% { height: 100%; }
     }
-    .card {
-      background: #ffffff;
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 32px;
-      border-radius: 12px;
-      border: 1px solid #bae6fd;
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08);
+    .eq-bar {
+      animation: barBounce 0.75s ease-in-out infinite;
     }
-    .badge {
-      display: inline-block;
-      background-color: #0284c7;
-      color: #ffffff;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 600;
-    }
+    .eq-bar:nth-child(2) { animation-delay: 0.15s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.3s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.45s; }
+    .eq-bar:nth-child(5) { animation-delay: 0.2s; }
   </style>
 </head>
-<body>
-  <div class="card">
-    <h1>Deployed from macOS to Ubuntu Server</h1>
-    <p>Served via Nginx on Port 8080</p>
-    <span class="badge">Release v2.0 - Auto-Deployed!</span>
-  </div>
+<body class="bg-gradient-to-br from-rose-50 via-white to-purple-50 text-slate-800 min-h-screen antialiased selection:bg-pink-200 selection:text-pink-900">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-pink-100">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-2 font-display font-bold text-xl tracking-tight text-slate-900">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-gradient-to-tr from-pink-500 to-purple-500 text-white text-sm shadow-sm">
+          ♥2♥
+        </span>
+        <span>Hearts2Hearts</span>
+      </a>
+
+      <nav class="hidden sm:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#home" class="hover:text-pink-600 transition-colors">Home</a>
+        <a href="#members" class="hover:text-pink-600 transition-colors">Members</a>
+        <a href="#music" class="hover:text-pink-600 transition-colors">Music</a>
+        <a href="#fanwall" class="hover:text-pink-600 transition-colors">Fan Wall</a>
+      </nav>
+
+      <!-- Live Bias Badge -->
+      <div class="flex items-center gap-2 bg-pink-50 border border-pink-200/80 px-3 py-1.5 rounded-full text-xs font-semibold text-pink-700">
+        <span>Bias:</span>
+        <span id="nav-bias-name" class="font-bold text-purple-700">Jiwoo</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16">
+
+    <!-- Hero Section -->
+    <section id="home" class="scroll-mt-24">
+      <div class="bg-white rounded-3xl shadow-sm border border-pink-100/80 overflow-hidden">
+        <!-- Hero Banner Image -->
+        <div class="relative h-56 sm:h-72 w-full bg-gradient-to-r from-pink-300 via-purple-300 to-indigo-300 overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1400&q=80"
+            alt="Hearts2Hearts pastel concert stage lights"
+            class="w-full h-full object-cover object-center opacity-90"
+            onerror="this.style.display='none'"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/75 via-slate-900/25 to-transparent"></div>
+          <div class="absolute bottom-5 left-6 right-6 flex flex-wrap items-end justify-between gap-4 text-white">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-xs font-medium tracking-wider uppercase mb-2">
+                SM Entertainment • 8-Member Girl Group
+              </span>
+              <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">
+                Hearts2Hearts <span class="text-pink-300 font-normal text-xl sm:text-2xl">(하츠투하츠)</span>
+              </h1>
+            </div>
+            <span class="text-xs sm:text-sm bg-pink-500/90 backdrop-blur-sm px-3 py-1 rounded-full font-medium">
+              Fandom: S2U (하츄)
+            </span>
+          </div>
+        </div>
+
+        <!-- Hero Content & Interactive Heart Button -->
+        <div class="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div class="space-y-1.5 max-w-xl">
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Connecting hearts around the world through dreamy vocals, crisp choreography, and honest storytelling. Tap a member below to pick your bias or listen to their tracks!
+            </p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <button
+              id="send-heart-btn"
+              type="button"
+              class="group inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-500 text-white font-semibold text-sm shadow-md shadow-pink-200 hover:shadow-lg hover:scale-[1.02] active:scale-95 transition-all cursor-pointer"
+            >
+              <span class="text-base group-hover:scale-125 transition-transform">💗</span>
+              <span>Send Heart</span>
+              <span id="heart-count" class="bg-white/25 px-2 py-0.5 rounded-full text-xs font-bold">2,408</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Members Grid & Bias Selector -->
+    <section id="members" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Members</h2>
+          <p class="text-sm text-slate-500">Click any member card to select your H2H bias.</p>
+        </div>
+      </div>
+
+      <!-- Selected Bias Highlight Box -->
+      <div id="bias-highlight" class="bg-white rounded-3xl p-5 sm:p-6 border border-pink-200/80 shadow-sm flex flex-col sm:flex-row items-center gap-5">
+        <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden bg-gradient-to-br from-pink-200 to-purple-200 shrink-0 ring-4 ring-pink-100">
+          <img
+            id="highlight-img"
+            src=""
+            alt="Selected Bias Portrait"
+            class="w-full h-full object-cover object-top"
+            onerror="this.classList.add('hidden'); document.getElementById('highlight-fallback').classList.remove('hidden');"
+          />
+          <div id="highlight-fallback" class="hidden w-full h-full flex items-center justify-center font-display font-bold text-3xl text-pink-700">
+            J
+          </div>
+        </div>
+        <div class="text-center sm:text-left space-y-1.5 flex-1">
+          <div class="inline-flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-pink-100 text-pink-700">Current Bias</span>
+            <span id="highlight-motif" class="text-xs font-medium text-purple-600"></span>
+          </div>
+          <h3 id="highlight-name" class="font-display text-2xl font-bold text-slate-900">Jiwoo</h3>
+          <p id="highlight-role" class="text-xs font-semibold uppercase tracking-wider text-pink-600">Leader • Main Dancer</p>
+          <p id="highlight-bio" class="text-sm text-slate-600 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- 8-Member Cards Grid -->
+      <div id="members-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- Music Tracklist & Visualizer -->
+    <section id="music" class="scroll-mt-24 space-y-6">
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Discography</h2>
+          <p class="text-sm text-slate-500">Select a track to preview its mood & visualizer.</p>
+        </div>
+        <!-- Animated Equalizer -->
+        <div id="visualizer-box" class="flex items-center gap-3 bg-white px-4 py-2.5 rounded-2xl border border-pink-100 shadow-sm">
+          <div class="flex items-end gap-1 h-5 w-6">
+            <span class="eq-bar w-1 bg-pink-500 rounded-full"></span>
+            <span class="eq-bar w-1 bg-purple-500 rounded-full"></span>
+            <span class="eq-bar w-1 bg-pink-400 rounded-full"></span>
+            <span class="eq-bar w-1 bg-purple-400 rounded-full"></span>
+            <span class="eq-bar w-1 bg-pink-500 rounded-full"></span>
+          </div>
+          <div class="text-xs">
+            <p class="text-slate-400 font-medium">Now Playing</p>
+            <p id="now-playing-title" class="font-bold text-slate-800">The Chase</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="tracklist" class="grid sm:grid-cols-2 gap-3.5">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- S2U Fan Message Wall -->
+    <section id="fanwall" class="scroll-mt-24 space-y-6">
+      <div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">S2U Fan Wall</h2>
+        <p class="text-sm text-slate-500">Leave a sweet note for Hearts2Hearts.</p>
+      </div>
+
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-pink-100 shadow-sm space-y-5">
+        <form id="fan-form" class="flex flex-col sm:flex-row gap-3">
+          <input
+            id="fan-name"
+            type="text"
+            maxlength="24"
+            placeholder="Your nickname (e.g., S2U_Mina)"
+            class="sm:w-48 px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-pink-400 focus:bg-white transition-colors"
+            required
+          />
+          <input
+            id="fan-message"
+            type="text"
+            maxlength="140"
+            placeholder="Write a cheerful message for H2H..."
+            class="flex-1 px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-pink-400 focus:bg-white transition-colors"
+            required
+          />
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-xl bg-slate-900 text-white font-semibold text-sm hover:bg-pink-600 transition-colors cursor-pointer shrink-0"
+          >
+            Post Note
+          </button>
+        </form>
+
+        <div id="messages-list" class="grid sm:grid-cols-2 gap-3 pt-2">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-pink-100/80 bg-white/60 py-6 text-center text-xs text-slate-400">
+    Hearts2Hearts (H2H) Fan Showcase • Made for S2U ♥
+  </footer>
+
+  <script>
+    const members = [
+      {
+        name: "Jiwoo",
+        role: "Leader • Main Dancer",
+        motif: "🦢 Swan",
+        bio: "Graceful stage commander with sharp dance lines and warm leadership that anchors the entire team.",
+        image: "https://of4lxzu2t8t8nwxl.public.blob.vercel-storage.com/characters/6adb2e79eba25a4c0f4292ed/254ede7d-679e-4fa2-a615-6464cad9d957.webp"
+      },
+      {
+        name: "Carmen",
+        role: "Main Vocalist",
+        motif: "🦋 Butterfly",
+        bio: "Crystal-clear high notes and radiant stage energy from Bali that light up every chorus.",
+        image: "https://miro.medium.com/1*BwHX-2i33kJxf3biCgAncQ.jpeg"
+      },
+      {
+        name: "Yuha",
+        role: "Lead Vocalist • All-Rounder",
+        motif: "🐰 Bunny",
+        bio: "Silky vocal tone paired with effortless charisma and bright off-stage humor.",
+        image: "https://cdn.medcom.id/images/library/img/hiburan/2024/yuha.jpeg"
+      },
+      {
+        name: "Stella",
+        role: "Lead Vocalist • Visual",
+        motif: "✨ Star",
+        bio: "Dreamy vocals and captivating expressions that shine brightest in emotional bridges.",
+        image: "https://wimg.mk.co.kr/news/cms/202606/18/news-p.v1.20260618.5697e840a39c4cb8a2e9178008b9d146_P1.png"
+      },
+      {
+        name: "Juun",
+        role: "Main Rapper • Lead Dancer",
+        motif: "🦊 Fox",
+        bio: "Playful rhythmic flow and magnetic performance flair that bring instant edge to every track.",
+        image: "https://static.wikia.nocookie.net/hearts2hearts/images/d/d5/Hearts2Hearts_Juun_Lemon_Tang_concept_photo_1.jpg/revision/latest/scale-to-width-down/1200?cb=20260609125500"
+      },
+      {
+        name: "A-na",
+        role: "Visual • Sub-Vocalist",
+        motif: "🐱 Cat",
+        bio: "Chic silhouette and expressive gaze with a sweet, thoughtful personality loved by S2U.",
+        image: "https://static.wikia.nocookie.net/hearts2hearts/images/1/14/Hearts2Hearts_A-na_Iconic_Heart_concept_photo_8.png/revision/latest/scale-to-width/360?cb=20260808025947"
+      },
+      {
+        name: "Ian",
+        role: "Center • Lead Dancer",
+        motif: "🐬 Dolphin",
+        bio: "Dynamic center presence with bubbly energy and seamless transitions on stage.",
+        image: "https://static.wikia.nocookie.net/kpop/images/f/fc/Hearts2Hearts_Ian_Next_Chapter_concept_photo_1.png/revision/latest?cb=20261011110144"
+      },
+      {
+        name: "Ye-on",
+        role: "Maknae • Vocalist",
+        motif: "🐣 Chick",
+        bio: "Bright-eyed youngest member whose pure tone and infectious smile melt hearts.",
+        image: "https://static.wikia.nocookie.net/hearts2hearts/images/7/79/Hearts2Hearts_Ye-on_Lemon_Tang_concept_photo_1.jpg/revision/latest/scale-to-width-down/1200?cb=20260609125713"
+      }
+    ];
+
+    const tracks = [
+      { title: "The Chase", album: "Debut Single • 2025", duration: "3:04", mood: "Dreamy Synth-Pop" },
+      { title: "Butterflies", album: "The Chase B-Side", duration: "2:58", mood: "Airy R&B Groove" },
+      { title: "STYLE", album: "Digital Single", duration: "2:49", mood: "Upbeat Pop" },
+      { title: "FOCUS", album: "1st Mini Album", duration: "3:12", mood: "Chic Dance-Pop" }
+    ];
+
+    const initialMessages = [
+      { author: "S2U_Hana", text: "Carmen's high note in The Chase gives me chills every single time!!", time: "2m ago" },
+      { author: "JiwooSwan", text: "Proud of all 8 girls! Can't wait for the next comeback stage 💕", time: "14m ago" },
+      { author: "LemonTangS2U", text: "Ye-on and Ian's duo dance break is pure serotonin!", time: "31m ago" },
+      { author: "StarlightStella", text: "Sending love from Manila to Hearts2Hearts! S2U forever ♥", time: "1h ago" }
+    ];
+
+    let selectedBias = members[0];
+    let activeTrackIndex = 0;
+    let heartCount = 2408;
+
+    // Heart Counter
+    const heartBtn = document.getElementById("send-heart-btn");
+    const heartCountEl = document.getElementById("heart-count");
+    heartBtn.addEventListener("click", () => {
+      heartCount += 1;
+      heartCountEl.textContent = heartCount.toLocaleString();
+    });
+
+    // Update Highlight Box & Nav Badge
+    function selectBias(member) {
+      selectedBias = member;
+      document.getElementById("nav-bias-name").textContent = member.name;
+      document.getElementById("highlight-name").textContent = member.name;
+      document.getElementById("highlight-role").textContent = member.role;
+      document.getElementById("highlight-motif").textContent = member.motif;
+      document.getElementById("highlight-bio").textContent = member.bio;
+
+      const highlightImg = document.getElementById("highlight-img");
+      const highlightFallback = document.getElementById("highlight-fallback");
+      highlightFallback.textContent = member.name.charAt(0);
+      highlightFallback.classList.add("hidden");
+      highlightImg.classList.remove("hidden");
+      highlightImg.src = member.image;
+      highlightImg.alt = `${member.name} portrait`;
+
+      renderMembers();
+    }
+
+    // Render 8 Member Cards
+    function renderMembers() {
+      const grid = document.getElementById("members-grid");
+      grid.innerHTML = members.map((member) => {
+        const isSelected = member.name === selectedBias.name;
+        return `
+          <button
+            type="button"
+            onclick='selectBias(${JSON.stringify(member).replace(/'/g, "&#39;")})'
+            class="group text-left bg-white rounded-2xl p-3 border transition-all cursor-pointer ${
+              isSelected
+                ? "border-pink-500 ring-2 ring-pink-200 shadow-md"
+                : "border-pink-100 hover:border-pink-300 hover:shadow-sm"
+            }"
+          >
+            <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-gradient-to-br from-pink-100 to-purple-100 mb-3">
+              <img
+                src="${member.image}"
+                alt="${member.name} photo"
+                loading="lazy"
+                class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+              />
+              <div class="hidden w-full h-full flex items-center justify-center font-display font-bold text-3xl text-pink-600">
+                ${member.name.charAt(0)}
+              </div>
+              ${
+                isSelected
+                  ? `<span class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-pink-500 text-white text-[10px] font-bold shadow">BIAS ♥</span>`
+                  : ""
+              }
+            </div>
+            <div class="flex items-center justify-between gap-1">
+              <h3 class="font-display font-bold text-base text-slate-900">${member.name}</h3>
+              <span class="text-xs">${member.motif.split(" ")[0]}</span>
+            </div>
+            <p class="text-xs text-slate-500 truncate mt-0.5">${member.role}</p>
+          </button>
+        `;
+      }).join("");
+    }
+
+    // Render Music Tracklist
+    function renderTracks() {
+      const list = document.getElementById("tracklist");
+      document.getElementById("now-playing-title").textContent = tracks[activeTrackIndex].title;
+
+      list.innerHTML = tracks.map((track, idx) => {
+        const isPlaying = idx === activeTrackIndex;
+        return `
+          <button
+            type="button"
+            onclick="setTrack(${idx})"
+            class="flex items-center justify-between p-4 rounded-2xl border text-left transition-all cursor-pointer ${
+              isPlaying
+                ? "bg-gradient-to-r from-pink-500 to-purple-500 text-white border-transparent shadow-md shadow-pink-200"
+                : "bg-white text-slate-800 border-pink-100 hover:border-pink-300"
+            }"
+          >
+            <div class="flex items-center gap-3.5">
+              <span class="w-9 h-9 rounded-xl flex items-center justify-center text-sm font-bold ${
+                isPlaying ? "bg-white/20 text-white" : "bg-pink-50 text-pink-600"
+              }">
+                ${isPlaying ? "▶" : idx + 1}
+              </span>
+              <div>
+                <h3 class="font-display font-bold text-base">${track.title}</h3>
+                <p class="text-xs ${isPlaying ? "text-pink-100" : "text-slate-500"}">
+                  ${track.album} • ${track.mood}
+                </p>
+              </div>
+            </div>
+            <span class="text-xs font-semibold ${isPlaying ? "text-white" : "text-slate-400"}">
+              ${track.duration}
+            </span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function setTrack(index) {
+      activeTrackIndex = index;
+      renderTracks();
+    }
+
+    // Render Fan Wall Messages
+    function renderMessages() {
+      const container = document.getElementById("messages-list");
+      container.innerHTML = initialMessages.map((msg) => `
+        <div class="p-4 rounded-2xl bg-pink-50/60 border border-pink-100/80 space-y-1">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-pink-700">@${escapeHtml(msg.author)}</span>
+            <span class="text-slate-400">${msg.time}</span>
+          </div>
+          <p class="text-sm text-slate-700 leading-snug">${escapeHtml(msg.text)}</p>
+        </div>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    document.getElementById("fan-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById("fan-name");
+      const msgInput = document.getElementById("fan-message");
+      const author = nameInput.value.trim();
+      const text = msgInput.value.trim();
+      if (!author || !text) return;
+
+      initialMessages.unshift({ author, text, time: "Just now" });
+      msgInput.value = "";
+      renderMessages();
+    });
+
+    // Initialize Page
+    selectBias(members[0]);
+    renderTracks();
+    renderMessages();
+  </script>
 </body>
 </html>
